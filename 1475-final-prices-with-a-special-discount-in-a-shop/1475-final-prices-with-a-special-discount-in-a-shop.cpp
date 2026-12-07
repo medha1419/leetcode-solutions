@@ -1,17 +1,17 @@
 class Solution {
 public:
     vector<int> finalPrices(vector<int>& prices) {
-        stack<int> stt;
+        stack<int> st;
 	for (int i = prices.size() - 1; i >= 0;i--){
 		int curr = prices[i];
-		while (!stt.empty() && stt.top() > prices[i])
+		while (!st.empty() && st.top() > prices[i])
 		{
-			stt.pop();
+			st.pop();
 		}
-		if(!stt.empty()){
-			prices[i] = curr - stt.top();
+		if(!st.empty()){
+			prices[i] = curr - st.top();
 		}
-		stt.push(curr);
+		st.push(curr);
 	}
 	return prices;
     }
